@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Netflix-SysAdmin Engineering Operations Portfolio</title>
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #171717;
+      --panel-2: #222;
+      --text: #f5f5f5;
+      --muted: #b8b8b8;
+      --line: #333;
+      --red: #e50914;
+      --green: #31d07f;
+      --amber: #f7b955;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b1b1b 0, var(--bg) 42%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header, main, footer { width: min(1120px, 92vw); margin: 0 auto; }
+    header { padding: 48px 0 24px; }
+    .eyebrow { color: var(--red); text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1; margin: 12px 0 16px; }
+    .lead { color: var(--muted); max-width: 820px; font-size: 1.08rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+    .card, .section {
+      background: linear-gradient(180deg, var(--panel), #101010);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 18px 50px #0008;
+    }
+    .card h3, .section h2 { margin-top: 0; }
+    .metric { font-size: 1.8rem; font-weight: 800; color: var(--green); }
+    .muted { color: var(--muted); }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0; }
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 650;
+    }
+    button.active, button:hover { border-color: var(--red); color: #fff; }
+    .item { border-top: 1px solid var(--line); padding: 18px 0; }
+    .item:first-child { border-top: 0; padding-top: 0; }
+    .tag { display: inline-block; margin: 4px 6px 4px 0; padding: 4px 8px; border: 1px solid #444; border-radius: 999px; color: var(--muted); font-size: .82rem; }
+    code { background: #111; color: #fff; border: 1px solid #333; border-radius: 6px; padding: 2px 5px; }
+    footer { color: var(--muted); padding: 28px 0 42px; font-size: .92rem; }
+    .warning { color: var(--amber); }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Public-safe proof artifact · Netflix Systems Administrator 4</div>
+    <h1>Engineering Ops through Identity, APIs, Workflows and Evidence</h1>
+    <p class="lead">A static, auditable portfolio demo showing how identity-driven operating models reduce toil, structure API/workflow evidence, model authorization decisions, and keep GenAI-assisted work inside human-reviewed boundaries.</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="Key signals">
+      <div class="card"><div class="metric">0</div><strong>External dependencies</strong><p class="muted">No framework, backend, CDN, telemetry, secrets or live APIs.</p></div>
+      <div class="card"><div class="metric">3</div><strong>Operating datasets</strong><p class="muted">Workflows, authorization policies and incident/observability examples.</p></div>
+      <div class="card"><div class="metric">Human</div><strong>Final decision gate</strong><p class="muted">AI assists packaging and validation; humans own decisions.</p></div>
+    </section>
+
+    <section class="section">
+      <h2>Reviewer lens</h2>
+      <p>This demo is intentionally small. It is meant to be read, opened locally, and challenged. It demonstrates <strong>operating judgment</strong>, <strong>data-structured communication</strong>, <strong>IAM/AuthZ literacy</strong>, and <strong>reduce-toil automation thinking</strong> without exposing private enterprise material.</p>
+      <p class="warning"><strong>Boundary:</strong> It does not claim direct Netflix system access, direct Google Workspace/Slack/Zendesk production administration, or production LLM platform engineering.</p>
+    </section>
+
+    <nav aria-label="Demo views">
+      <button class="active" data-view="workflows">Workflow automation</button>
+      <button data-view="policies">Authorization decisions</button>
+      <button data-view="incidents">Observability / incidents</button>
+    </nav>
+
+    <section id="content" class="section" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Prepared by Plácido Estévez · Static portfolio demo · Public-safe, no secrets, no telemetry · 2026
+  </footer>
+
+  <script>
+    const fallback = {
+      workflows: [
+        { id: 'wf-okta-self-service', title: 'IAM self-service lifecycle workflow', domain: 'Identity workflow automation', trigger: 'Joiner / mover / leaver or access request event', actions: ['Collect request through governed form', 'Resolve identity and entitlement context', 'Route approvals through IGA/workflow engine', 'Execute controlled platform operation through API/service account', 'Write evidence record for audit and operational traceability'], reduces_toil_by: 'Avoiding direct administrator intervention for repeatable lifecycle tasks while preserving approval and evidence discipline.', netflix_alignment: ['workflow automation','reduce toil','self-service tools','enterprise SaaS operations'], evidence_boundary: 'Sanitized pattern derived from enterprise IAM work; no private platform data included.' }
+      ],
+      policies: [
+        { id: 'pol-least-privilege-lifecycle', title: 'Least privilege lifecycle operation', model: 'RBAC baseline with ABAC/PBAC decision checks', decision_logic: ['Subject must hold the baseline support role','Action must match approved task','Resource scope must match assigned queue','Evidence must be written'], decision: 'permit-with-evidence', evidence: ['approval-id','operator-id','workflow-run-id'], netflix_alignment: ['IAM/AuthZ','RBAC','ABAC/PBAC','auditability'] }
+      ],
+      incidents: [
+        { id: 'inc-saas-auth-latency', title: 'SaaS authentication latency signal', severity: 'medium', signals: ['token endpoint latency','error-rate increase','support ticket spike'], triage_steps: ['Confirm monitoring signal','Check IdP health and recent changes','Correlate support tickets','Prepare stakeholder update'], evidence_outputs: ['timeline','affected-scope','probable-cause'], netflix_alignment: ['monitoring','alerting','incident response'] }
+      ]
+    };
+
+    const files = { workflows: 'data/workflows.json', policies: 'data/policies.json', incidents: 'data/incidents.json' };
+    let state = { workflows: fallback.workflows, policies: fallback.policies, incidents: fallback.incidents };
+
+    async function loadData() {
+      for (const [key, path] of Object.entries(files)) {
+        try {
+          const res = await fetch(path);
+          if (res.ok) state[key] = await res.json();
+        } catch (_) {
+          // Opening from file:// may block fetch in some browsers. Fallback data keeps the demo usable.
+        }
+      }
+      render('workflows');
+    }
+
+    function list(items) { return '<ul>' + items.map(x => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>'; }
+    function tags(items) { return (items || []).map(x => `<span class="tag">${escapeHtml(x)}</span>`).join(''); }
+    function escapeHtml(text) { return String(text).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
+
+    function render(view) {
+      document.querySelectorAll('button[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+      const items = state[view] || [];
+      const html = items.map(item => {
+        const bullets = item.actions || item.decision_logic || item.triage_steps || [];
+        const evidence = item.evidence || item.evidence_outputs || [];
+        return `<article class="item">
+          <h3>${escapeHtml(item.title)}</h3>
+          <p class="muted"><strong>${escapeHtml(item.domain || item.model || item.severity || 'Operating model')}</strong></p>
+          ${item.trigger ? `<p><strong>Trigger:</strong> ${escapeHtml(item.trigger)}</p>` : ''}
+          ${list(bullets)}
+          ${item.reduces_toil_by ? `<p><strong>Reduces toil by:</strong> ${escapeHtml(item.reduces_toil_by)}</p>` : ''}
+          ${evidence.length ? `<p><strong>Evidence outputs:</strong> ${tags(evidence)}</p>` : ''}
+          <p><strong>Netflix alignment:</strong> ${tags(item.netflix_alignment)}</p>
+          ${item.evidence_boundary ? `<p class="muted"><strong>Boundary:</strong> ${escapeHtml(item.evidence_boundary)}</p>` : ''}
+        </article>`;
+      }).join('');
+      document.getElementById('content').innerHTML = `<h2>${viewLabel(view)}</h2>${html}`;
+    }
+
+    function viewLabel(view) {
+      return ({ workflows: 'Workflow automation / reduce toil', policies: 'Authorization decision modelling', incidents: 'Observability and incident response' })[view];
+    }
+
+    document.querySelectorAll('button[data-view]').forEach(b => b.addEventListener('click', () => render(b.dataset.view)));
+    loadData();
+  </script>
+</body>
+</html>
