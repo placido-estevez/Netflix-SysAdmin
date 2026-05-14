@@ -1,0 +1,64 @@
+[
+  {
+    "id": "pol-least-privilege-lifecycle",
+    "title": "Least privilege lifecycle operation",
+    "model": "RBAC baseline with ABAC/PBAC decision checks",
+    "request": {
+      "subject": "support-operator",
+      "action": "execute-lifecycle-task",
+      "resource": "identity-record",
+      "environment": "pre-approved-maintenance-window"
+    },
+    "decision_logic": [
+      "Subject must hold the baseline support role",
+      "Requested action must match approved lifecycle task",
+      "Resource scope must match assigned business unit or queue",
+      "Environment must satisfy approval and traceability requirements",
+      "Privileged platform access is brokered by service workflow, not direct user access"
+    ],
+    "decision": "permit-with-evidence",
+    "evidence": ["approval-id", "operator-id", "resource-scope", "workflow-run-id", "timestamp"],
+    "netflix_alignment": ["IAM/AuthZ", "RBAC", "ABAC/PBAC", "service ownership", "auditability"]
+  },
+  {
+    "id": "pol-api-config-review",
+    "title": "API configuration pre-production assurance",
+    "model": "Evidence gate before deployment",
+    "request": {
+      "subject": "platform-engineer",
+      "action": "promote-configuration",
+      "resource": "integration-policy",
+      "environment": "pre-production"
+    },
+    "decision_logic": [
+      "Configuration artifact must be parseable",
+      "Sensitive fields must be absent or properly referenced from approved stores",
+      "Protocol assumptions must be explicit",
+      "Reviewer notes must separate evidence from gaps",
+      "Decision summary must be generated before promotion"
+    ],
+    "decision": "conditional-permit",
+    "evidence": ["artifact-hash", "review-summary", "gap-register", "owner-approval"],
+    "netflix_alignment": ["API integrations", "monitoring", "change quality", "engineering judgment"]
+  },
+  {
+    "id": "pol-genai-safety-boundary",
+    "title": "AI-assisted work boundary",
+    "model": "Human-gated AI operations",
+    "request": {
+      "subject": "ai-assistant",
+      "action": "generate-operational-artifact",
+      "resource": "runbook-or-report",
+      "environment": "sanitized-source-material"
+    },
+    "decision_logic": [
+      "No secrets or private client data in source material",
+      "No hidden prompt injection or deceptive metadata",
+      "Claims must map to source evidence or be marked as gaps",
+      "Human reviewer remains final decision owner"
+    ],
+    "decision": "permit-with-human-review",
+    "evidence": ["source-list", "gap-list", "reviewer-decision", "version-id"],
+    "netflix_alignment": ["GenAI tooling", "prompt-injection awareness", "documentation", "risk management"]
+  }
+]
