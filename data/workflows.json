@@ -1,0 +1,50 @@
+[
+  {
+    "id": "wf-okta-self-service",
+    "title": "IAM self-service lifecycle workflow",
+    "domain": "Identity workflow automation",
+    "trigger": "Joiner / mover / leaver or access request event",
+    "actions": [
+      "Collect request through governed form",
+      "Resolve identity and entitlement context",
+      "Route approvals through IGA/workflow engine",
+      "Execute controlled platform operation through API/service account",
+      "Write evidence record for audit and operational traceability"
+    ],
+    "reduces_toil_by": "Avoiding direct administrator intervention for repeatable lifecycle tasks while preserving approval and evidence discipline.",
+    "netflix_alignment": ["workflow automation", "reduce toil", "self-service tools", "enterprise SaaS operations"],
+    "evidence_boundary": "Sanitized pattern derived from enterprise IAM work; no private platform data included."
+  },
+  {
+    "id": "wf-api-evidence-pack",
+    "title": "API evidence pack generation",
+    "domain": "API and operating evidence",
+    "trigger": "Pre-production change or operational review",
+    "actions": [
+      "Parse source configuration or exported artifacts",
+      "Extract relevant control/evidence fields",
+      "Generate runbook and reviewer notes",
+      "Separate confirmed evidence from gaps",
+      "Produce GO/NO-GO decision summary"
+    ],
+    "reduces_toil_by": "Compressing repeated technical review work into auditable, reviewer-friendly artifacts.",
+    "netflix_alignment": ["API integrations", "operational efficiency", "technical solutions", "documentation quality"],
+    "evidence_boundary": "Synthetic demo pattern; no real secrets, domains, or customer data."
+  },
+  {
+    "id": "wf-ai-assisted-validation",
+    "title": "AI-assisted validation workflow",
+    "domain": "GenAI-assisted engineering operations",
+    "trigger": "Architecture/runbook/documentation pack ready for review",
+    "actions": [
+      "Summarize source artifacts",
+      "Detect missing evidence and overclaims",
+      "Generate risk/fix register",
+      "Prepare executive and operational variants",
+      "Keep human decision as final gate"
+    ],
+    "reduces_toil_by": "Reducing manual packaging and review overhead while preserving human accountability.",
+    "netflix_alignment": ["generative AI tools", "continuous improvement", "operational communication", "judgment"],
+    "evidence_boundary": "Describes working method; does not claim autonomous production AI system."
+  }
+]
