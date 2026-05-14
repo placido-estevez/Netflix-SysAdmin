@@ -1,0 +1,46 @@
+[
+  {
+    "id": "inc-saas-auth-latency",
+    "title": "SaaS authentication latency signal",
+    "severity": "medium",
+    "signals": ["token endpoint latency", "error-rate increase", "support ticket spike"],
+    "triage_steps": [
+      "Confirm monitoring signal and time window",
+      "Check identity provider health and recent changes",
+      "Correlate support tickets with client/application scope",
+      "Separate platform degradation from integration misconfiguration",
+      "Prepare stakeholder update and mitigation notes"
+    ],
+    "evidence_outputs": ["timeline", "affected-scope", "probable-cause", "mitigation-status", "next-review"],
+    "netflix_alignment": ["monitoring", "alerting", "incident response", "enterprise SaaS operations"]
+  },
+  {
+    "id": "inc-workflow-failure",
+    "title": "Lifecycle workflow execution failure",
+    "severity": "high",
+    "signals": ["failed workflow runs", "approval queue backlog", "deprovisioning SLA risk"],
+    "triage_steps": [
+      "Identify failed step and impacted population",
+      "Validate upstream identity source and downstream API status",
+      "Run safe retry only after idempotency check",
+      "Escalate if leaver/offboarding SLA is at risk",
+      "Document closure evidence"
+    ],
+    "evidence_outputs": ["workflow-run-id", "failed-step", "retry-status", "access-risk", "closure-proof"],
+    "netflix_alignment": ["reduce toil", "workflow automation", "service reliability", "identity operations"]
+  },
+  {
+    "id": "inc-ai-reporting-gap",
+    "title": "AI-assisted report evidence gap",
+    "severity": "low",
+    "signals": ["unsupported claim detected", "missing source artifact", "ambiguous ownership"],
+    "triage_steps": [
+      "Mark unsupported claim as gap",
+      "Attach source artifact or remove claim",
+      "Separate risk movement from execution gap",
+      "Route final decision to human owner"
+    ],
+    "evidence_outputs": ["claim-map", "gap-register", "owner-decision", "final-version"],
+    "netflix_alignment": ["GenAI awareness", "documentation quality", "judgment", "continuous improvement"]
+  }
+]
